@@ -17,14 +17,15 @@ const Project = () => {
       link: "https://www.bookmycarnyc.com",
       date: "08.2026 – ∞",
       icon: "/bookmycar.png",
-      tech_stack: ["React", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+      tech_stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Tailwind CSS", "Playwright"],
+      caseStudy: "/work/bookmycarnyc",
       short_desc:
-        "Live private chauffeur and ride-booking platform for New York City, built at Famous Drive.",
+        "Live chauffeur and ride-booking platform for New York City, built at Famous Drive.",
       long_desc: [
-        "🚗 Designed and built end to end as the sole developer: frontend, backend, database and deployment.",
-        "💵 Fixed-fare booking flow for airport transfers and city rides.",
-        "🛠 Backed by internal tools I also built: a CRM and a task management system.",
-        "🌐 Live in production at bookmycarnyc.com.",
+        "🚗 Online booking, live quotes and Stripe payments, plus customer accounts with ride history and tracking.",
+        "🗂 Dispatch dashboard: ride board, chauffeur assignment, flight lookup, trip sheets and payroll.",
+        "📄 94 SEO pages migrated from 118 static HTML files, checked pixel-for-pixel by automated tests.",
+        "⚙️ 48 API routes, 74 database migrations, scheduled jobs every 5–15 minutes.",
       ],
     },
     {
@@ -209,6 +210,11 @@ const Project = () => {
                           </span>
                         ))}
                       </div>
+                      {m.caseStudy && (
+                        <Link href={m.caseStudy} className="inline-block mt-4 text-blue-600 dark:text-blue-400 hover:underline">
+                          Read the case study →
+                        </Link>
+                      )}
                     </div>
                   </motion.div>
                 )}

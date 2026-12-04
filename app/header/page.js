@@ -11,6 +11,7 @@ import { ModeToggle } from "../component/mode";
 const links = [
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },
   { href: "/pdfs/Sameer_Negi_Resume_2026.pdf", label: "Resume", external: true },
 ];

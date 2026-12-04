@@ -101,3 +101,11 @@
 } 
 html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 5rem; }
+
+/* Long-form pages (case study, blog) */
+.article h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; }
+.article h3 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; }
+.article ul { list-style: disc; padding-left: 1.25rem; }
+.article li + li { margin-top: 0.4rem; }
+.article :not(pre) > code { font-family: var(--font-geist-mono), monospace; font-size: 0.85em; padding: 0.1em 0.35em; border-radius: 4px; background: rgba(127,127,127,0.15); }
+.article pre { font-family: var(--font-geist-mono), monospace; font-size: 13px; line-height: 1.6; padding: 1rem; border-radius: 8px; overflow-x: auto; background: #0a0a0a; color: #e5e5e5; border: 1px solid #262626; }

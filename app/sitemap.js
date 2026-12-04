@@ -1,8 +1,12 @@
 import { SITE_URL } from "./metadata";
+import { posts } from "./blog/posts";
 
 export default function sitemap() {
   return [
-    { url: SITE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE_URL}/Comp_page`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/work/bookmycarnyc`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.7 },
+    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.date, priority: 0.6 })),
+    { url: `${SITE_URL}/Comp_page`, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

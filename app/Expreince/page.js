@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
+import Link from "next/link";
 
 // Source of truth: resume (newest first).
 const Experience_ = [
@@ -9,11 +10,13 @@ const Experience_ = [
         company: "Famous Drive",
         duration: "Aug 2026 – Present",
         current: true,
-        stack: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
+        stack: ["Next.js", "React", "TypeScript", "Node.js", "Supabase", "MongoDB", "Stripe"],
+        caseStudy: "/work/bookmycarnyc",
         description: [
-            "Independently designed and built BookMyCarNYC, a full-stack private chauffeur and ride-booking platform on the MERN stack, owning frontend, backend, database and deployment.",
-            "Built internal business tools end to end, including a CRM and a task management system, with REST APIs, MongoDB data models and React interfaces.",
-            "Ship production features, fix bugs and improve performance across client-facing and internal applications.",
+            "Designed and built BookMyCarNYC, a live chauffeur and ride-booking platform: online booking, Stripe payments, customer accounts and a dispatch dashboard (Next.js, TypeScript, Supabase).",
+            "Migrated 118 static HTML pages into 94 prerendered SEO pages from one typed content model, verified pixel-for-pixel by automated screenshot tests at 3 screen sizes.",
+            "Platform grew to 48 API routes, 74 database migrations and 600+ commits, with authorization and pricing-integrity checks running on every deploy.",
+            "Built TaskFlow, an internal task management system (Next.js, Prisma, MongoDB) with recurring task scheduling, review workflows, scorecards and real-time notifications over Server-Sent Events, plus an internal CRM.",
         ],
     },
     {
@@ -105,6 +108,11 @@ const Experience = () => {
                                                     </span>
                                                 ))}
                                             </div>
+                                            {exp.caseStudy && (
+                                                <Link href={exp.caseStudy} className="inline-block mt-3 font-mono text-sm text-blue-600 dark:text-blue-400 hover:underline">
+                                                    Read the case study →
+                                                </Link>
+                                            )}
                                         </div>
                                     </div>
                                 </li>

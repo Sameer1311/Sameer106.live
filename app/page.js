@@ -4,7 +4,11 @@ import About from "./About/page";
 import Stack from "./Stack/page";
 import Project from "./Projects/page";
 import Contact from "./Contact/page";
-import Experience from "./Expreince/page"
+import Experience from "./Expreince/page";
+import CodingStats from "@/components/CodingStats";
+
+// Re-fetch live LeetCode/GitHub stats once a day.
+export const revalidate = 86400;
 
 export default function Home() {
   return (
@@ -14,6 +18,7 @@ export default function Home() {
     <Socials/>
       <Experience/>
     <Project/>
+    <CodingStats/>
     <About/>
     <Contact/>
     <Stack/>
