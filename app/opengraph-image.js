@@ -21,7 +21,7 @@ export default function OpengraphImage() {
           fontFamily: "monospace",
         }}
       >
-        <div style={{ fontSize: 40, color: "#22c55e" }}>● Open to work</div>
+        <div style={{ fontSize: 40, color: "#22c55e" }}>OPEN TO WORK</div>
         <div style={{ fontSize: 96, fontWeight: 700, marginTop: 24 }}>Sameer Negi</div>
         <div style={{ fontSize: 44, color: "#a3a3a3", marginTop: 12 }}>Full Stack MERN Developer · SDE1</div>
         <div style={{ fontSize: 32, color: "#737373", marginTop: 40 }}>
