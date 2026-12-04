@@ -7,23 +7,21 @@ import { Button } from "@/components/ui/button";
 import useSound from "use-sound";
 
 export const ModeToggle = React.memo(function ModeToggle() {
-  const { theme, setTheme } = useTheme();
+  // resolvedTheme is the actual light/dark in use, even when the setting is "system".
+  const { resolvedTheme, setTheme } = useTheme();
 
-  // Preload audio to avoid INP blocking
   const [playClick] = useSound("/audio/mouse_click.mp3", {
     volume: 0.5,
-    interrupt: true,  
-    preload: true,    // important
+    interrupt: true,
+    preload: true,
   });
 
   const toggleTheme = React.useCallback(() => {
     playClick();
-
-    // Prevent main thread block & re-render freeze
     React.startTransition(() => {
-      setTheme(theme === "light" ? "dark" : "light");
+      setTheme(resolvedTheme === "dark" ? "light" : "dark");
     });
-  }, [theme, setTheme, playClick]);
+  }, [resolvedTheme, setTheme, playClick]);
 
   return (
     <Button
@@ -31,12 +29,11 @@ export const ModeToggle = React.memo(function ModeToggle() {
       size="icon"
       variant="ghost"
       onClick={toggleTheme}
+      aria-label="Toggle dark mode"
     >
-      {theme === "light" ? (
-        <Moon className="w-5 h-5" />
-      ) : (
-        <Sun className="w-5 h-5" />
-      )}
+      {/* CSS picks the icon, so server and client HTML always match. */}
+      <Moon className="w-5 h-5 dark:hidden" />
+      <Sun className="w-5 h-5 hidden dark:block" />
     </Button>
   );
 });

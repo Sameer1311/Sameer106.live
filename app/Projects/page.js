@@ -211,7 +211,7 @@ const Project = () => {
                         ))}
                       </div>
                       {m.caseStudy && (
-                        <Link href={m.caseStudy} className="inline-block mt-4 text-blue-600 dark:text-blue-400 hover:underline">
+                        <Link href={m.caseStudy} className="inline-block mt-4 text-green-600 dark:text-green-400 hover:underline">
                           Read the case study →
                         </Link>
                       )}

@@ -109,7 +109,7 @@ const Experience = () => {
                                                 ))}
                                             </div>
                                             {exp.caseStudy && (
-                                                <Link href={exp.caseStudy} className="inline-block mt-3 font-mono text-sm text-blue-600 dark:text-blue-400 hover:underline">
+                                                <Link href={exp.caseStudy} className="inline-block mt-3 font-mono text-sm text-green-600 dark:text-green-400 hover:underline">
                                                     Read the case study →
                                                 </Link>
                                             )}

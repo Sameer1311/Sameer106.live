@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Download, Mail } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Hero = () => {
@@ -66,11 +67,7 @@ const Hero = () => {
 
             {/* Text Block */}
             <div className="flex flex-col flex-1 h-full min-w-0">
-              <div className="relative px-10 pt-[3.5rem] pb-[2.5rem] design_2">
-                <p className="absolute bottom-0 font-mono text-sm text-gray-500 left-4 dark:text-neutral-700">
-                  text-3xl font-mono font-medium
-                </p>
-              </div>
+              <div className="relative px-10 pt-[3.5rem] pb-[2.5rem] design_2">              </div>
 
               <div className="px-4 py-2 border-gray-300 bg-diagonal-stripes border-y dark:border-neutral-800">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-black font-pixelify dark:text-white">
@@ -99,8 +96,26 @@ const Hero = () => {
         </div>
       </div>
 
+      {/* Call to action */}
       <div className="flex items-center justify-center w-screen design_2">
-        <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
+        <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 px-4 py-4 flex flex-wrap items-center gap-3">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 rounded-md bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
+          >
+            <Mail className="w-4 h-4" aria-hidden />
+            Hire me
+          </Link>
+          <a
+            href="/pdfs/Sameer_Negi_Resume_2026.pdf"
+            download
+            className="inline-flex items-center gap-2 rounded-md border border-gray-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 font-semibold px-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+          >
+            <Download className="w-4 h-4" aria-hidden />
+            Download resume
+          </a>
+          <span className="font-mono text-xs text-gray-500">Full-time · Freelance · Remote or on-site</span>
+        </div>
       </div>
     </section>
   );

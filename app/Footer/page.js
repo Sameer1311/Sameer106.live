@@ -29,7 +29,7 @@ const Footer = () => {
           Inspired by{" "}
           <Link
             href="https://tailwindcss.com/"
-            className="text-blue-500 hover:underline"
+            className="text-green-600 dark:text-green-400 hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -38,7 +38,7 @@ const Footer = () => {
           &{" "}
           <Link
             href="https://ui.shadcn.com/"
-            className="text-blue-500 hover:underline"
+            className="text-green-600 dark:text-green-400 hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -49,7 +49,7 @@ const Footer = () => {
           Built by{" "}
           <Link
             href="https://negisameer.live/"
-            className="text-blue-500 hover:underline"
+            className="text-green-600 dark:text-green-400 hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -58,7 +58,7 @@ const Footer = () => {
           . The source code is available on{" "}
           <Link
             href="https://github.com/Sameer1311"
-            className="text-blue-500 hover:underline"
+            className="text-green-600 dark:text-green-400 hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >

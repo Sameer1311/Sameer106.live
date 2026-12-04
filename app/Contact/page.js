@@ -38,7 +38,7 @@ const ContactForm = () => {
   };
 
   const inputClasses =
-    "p-3 bg-transparent text-black dark:text-gray-500  text-black outline-none w-full rounded-md border border-gray-300 dark:border-neutral-700 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/50 transition-all duration-200";
+    "p-3 bg-transparent text-black dark:text-gray-500  text-black outline-none w-full rounded-md border border-gray-300 dark:border-neutral-700 focus:border-green-500 dark:focus:border-green-400 focus:ring-2 focus:ring-green-500/40 transition-all duration-200";
 
   return (
     <section id="contact" className="w-screen flex flex-col items-center justify-center">
@@ -56,7 +56,7 @@ const ContactForm = () => {
           className="flex flex-col space-y-4 w-full md:w-[384px] my-4"
         >
           {/* Name */}
-          <span className="flex items-center border rounded-md border-gray-300 dark:border-neutral-700 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/50 transition-all duration-200">
+          <span className="flex items-center border rounded-md border-gray-300 dark:border-neutral-700 focus-within:border-green-500 dark:focus-within:border-green-400 focus-within:ring-2 focus-within:ring-green-500/40 transition-all duration-200">
             <input
               type="text"
               value={Name}
@@ -69,7 +69,7 @@ const ContactForm = () => {
           </span>
 
           {/* Email */}
-          <span className="flex items-center border rounded-md border-gray-300 dark:border-neutral-700 focus-within:border-blue-500 dark:focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-500/50 transition-all duration-200">
+          <span className="flex items-center border rounded-md border-gray-300 dark:border-neutral-700 focus-within:border-green-500 dark:focus-within:border-green-400 focus-within:ring-2 focus-within:ring-green-500/40 transition-all duration-200">
             <input
               type="email"
               suppressHydrationWarning
@@ -99,7 +99,7 @@ const ContactForm = () => {
           <Button
             type="submit"
             disabled={Sending}
-            className="font-bold w-full border border-gray-300 dark:border-neutral-700 hover:bg-blue-500 hover:text-white transition-colors duration-200"
+            className="font-bold w-full border border-gray-300 dark:border-neutral-700 hover:bg-green-600 hover:text-white transition-colors duration-200"
           >
             {Sending ? "Sending..." : "Send message"}
           </Button>

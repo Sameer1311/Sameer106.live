@@ -6,6 +6,7 @@ import Project from "./Projects/page";
 import Contact from "./Contact/page";
 import Experience from "./Expreince/page";
 import CodingStats from "@/components/CodingStats";
+import Reveal from "@/components/Reveal";
 
 // Re-fetch live LeetCode/GitHub stats once a day.
 export const revalidate = 86400;
@@ -13,16 +14,14 @@ export const revalidate = 86400;
 export default function Home() {
   return (
     <div className="overflow-hidden">
-    {/* <Header/> */}
-    <Hero/>
-    <Socials/>
-      <Experience/>
-    <Project/>
-    <CodingStats/>
-    <About/>
-    <Contact/>
-    <Stack/>
-    {/* <Footer/> */}
+      <Hero />
+      <Socials />
+      <Reveal><Experience /></Reveal>
+      <Reveal><Project /></Reveal>
+      <Reveal><CodingStats /></Reveal>
+      <Reveal><About /></Reveal>
+      <Reveal><Contact /></Reveal>
+      <Reveal><Stack /></Reveal>
     </div>
   );
 }

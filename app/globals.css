@@ -109,3 +109,6 @@ section[id] { scroll-margin-top: 5rem; }
 .article li + li { margin-top: 0.4rem; }
 .article :not(pre) > code { font-family: var(--font-geist-mono), monospace; font-size: 0.85em; padding: 0.1em 0.35em; border-radius: 4px; background: rgba(127,127,127,0.15); }
 .article pre { font-family: var(--font-geist-mono), monospace; font-size: 13px; line-height: 1.6; padding: 1rem; border-radius: 8px; overflow-x: auto; background: #0a0a0a; color: #e5e5e5; border: 1px solid #262626; }
+.article a { color: #16a34a; text-decoration: underline; text-underline-offset: 3px; }
+.dark .article a { color: #4ade80; }
+::selection { background: rgba(34, 197, 94, 0.3); }

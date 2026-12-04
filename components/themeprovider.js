@@ -1,20 +1,12 @@
-"use client ";
+"use client";
 
-import { ClientOnly } from "@/app/component/client";
 import { ThemeProvider as NextThemeProvider } from "next-themes";
-import * as React from "react";
 
-export function ThemeProvider({ children, props }) {
+// Server-renders the full page (good for SEO); next-themes sets the class before paint.
+export function ThemeProvider({ children }) {
   return (
-    <ClientOnly>
-    <NextThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      {...props}
-    >
+    <NextThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       {children}
     </NextThemeProvider>
-    </ClientOnly>
   );
 }
