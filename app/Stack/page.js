@@ -53,7 +53,7 @@ export default function Stack() {
   return (
     <div className="w-screen flex flex-col items-center justify-center">
       <div className="w-screen flex items-center justify-center border-b-[1px] border-gray-300 dark:border-neutral-800">
-        <div className="w-[768px] border-l-[1px] py-2 border-r-[1px] border-gray-300 dark:border-neutral-800">
+        <div className="w-full md:w-[768px] border-l-[1px] py-2 border-r-[1px] border-gray-300 dark:border-neutral-800">
           <span className="mx-4 font-bold text-3xl ">Tech Stack</span>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function Stack() {
       </div>
 
       <div className="design_2 border-t-[1px] border-b-[1px] border-gray-300 dark:border-neutral-800 flex items-center justify-center w-screen">
-        <div className="w-[768px] border-l-[1px] border-r-[1px] border-gray-300 dark:border-neutral-800 py-5"></div>
+        <div className="w-full md:w-[768px] border-l-[1px] border-r-[1px] border-gray-300 dark:border-neutral-800 py-5"></div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import {IBM_Plex_Mono,  Geist, Geist_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
-import { metadata } from "./metadata";
+import { metadata, personJsonLd } from "./metadata";
 import { ThemeProvider } from "@/components/themeprovider";
 import Header from "./header/page";
 import Footer from "./Footer/page";
@@ -32,7 +32,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-              <Script id="google-analytics" strategy="afterInteractive">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-MDBE5J49R6" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

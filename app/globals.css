@@ -99,3 +99,5 @@
  .border_color{
  border: 1px solid #101010;
 } 
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 5rem; }

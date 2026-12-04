@@ -21,11 +21,18 @@ const About = () => {
   const extendedContent = (
     <>
       <br /><br />
-      I specialize in technologies like{" "}
-      <strong className="md:text-lg hover:underline font-mono">Next.js, React, Tailwind CSS, and Node.js</strong>. My work
-      often involves integrating advanced features such as{" "}
-      <strong className="md:text-lg hover:underline font-mono">WebRTC video calls, AI-powered tools</strong>, and{" "}
-      <strong className="md:text-lg hover:underline font-mono">3D/interactive UIs</strong> using React Three Fiber.
+      I work as an{" "}
+      <strong className="md:text-lg font-mono">SDE1 at Famous Drive</strong>, where I designed and built{" "}
+      <strong className="md:text-lg hover:underline font-mono">
+        <Link href="https://www.bookmycarnyc.com" target="_blank">BookMyCarNYC</Link>
+      </strong>{" "}
+      end to end, a live ride-booking platform, plus an internal CRM and task management system.
+      <br /><br />
+      My stack is{" "}
+      <strong className="md:text-lg hover:underline font-mono">React, Next.js, Node.js, Express and MongoDB</strong>, and I
+      enjoy real-time features with{" "}
+      <strong className="md:text-lg hover:underline font-mono">WebSockets</strong>, AI integrations with the OpenAI API,
+      and interactive UIs with Three.js.
       <br /><br />
       I’ve built and launched several platforms including{" "}
       <strong className="md:text-lg hover:underline font-mono">
@@ -38,10 +45,10 @@ const About = () => {
         <Link href="https://liblab.netlify.app/">LibLab</Link>
       </strong>.  
       <br /><br />
-      I enjoy solving problems on{" "}
+      I have solved 500+ problems on{" "}
       <strong className="md:text-lg hover:underline font-mono">
         <Link href="https://leetcode.com/u/CodeSameer">LeetCode</Link>
-      </strong> and continuously expanding my skills.
+      </strong> and keep sharpening my fundamentals.
       <br /><br />
       Whether it’s building multi-step form flows, integrating Razorpay, or implementing dark/light mode — I focus on creating pixel-perfect, user-friendly experiences.
       <br /><br />
@@ -53,14 +60,14 @@ const About = () => {
     <section id="About" className="w-screen border-b border-gray-300 dark:border-neutral-800">
       {/* Heading */}
       <div className="w-screen border-b border-gray-300 dark:border-neutral-800 flex items-center justify-center">
-        <div className="w-[768px] border-l border-r py-2  border-gray-300 dark:border-neutral-800">
+        <div className="w-full md:w-[768px] border-l border-r py-2  border-gray-300 dark:border-neutral-800">
           <span className="mx-4 font-bold text-3xl ">About</span>
         </div>
       </div>
 
       {/* Body */}
       <div className="w-screen border-b border-gray-300 dark:border-neutral-800 flex items-center justify-center">
-        <div className="w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 p-4">
+        <div className="w-full md:w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 p-4">
           <p className="mx-4 font-mono text-black dark:text-white leading-relaxed text-[15px]">
             {"I'm"} <strong className="md:text-lg hover:underline font-mono">Sameer Negi</strong>, a passionate{" "}
             <strong className="md:text-lg hover:underline font-mono">Full Stack Developer</strong> from{" "}
@@ -100,7 +107,7 @@ const About = () => {
 
       {/* Bottom Border */}
       <div className="design_2 flex items-center justify-center w-screen">
-        <div className="w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 py-5" />
+        <div className="w-full md:w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 py-5" />
       </div>
     </section>
   );

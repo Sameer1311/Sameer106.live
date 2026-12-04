@@ -140,7 +140,7 @@ export default function HeaderPage() {
         </motion.div>
 
         <div className="design_2 flex items-center justify-center w-screen border-b border-gray-300 dark:border-neutral-800 border-t">
-          <div className="w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
+          <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
         </div>
 
         <motion.h1

@@ -1,9 +1,21 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 export async function POST(req) {
   try {
-    const { Name, Email, Message, To } = await req.json();
+    const { Name, Email, Message } = await req.json();
+
+    // Public endpoint: validate everything the client sends.
+    if (
+      typeof Name !== "string" || !Name.trim() || Name.length > 100 ||
+      typeof Message !== "string" || !Message.trim() || Message.length > 5000 ||
+      (Email && (typeof Email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(Email)))
+    ) {
+      return NextResponse.json({ success: false, message: "Invalid input" }, { status: 400 });
+    }
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -13,20 +25,18 @@ export async function POST(req) {
       },
     });
 
+    // Recipient is fixed server-side so the form can't be used to mail anyone else.
     await transporter.sendMail({
       from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-      to: To || process.env.RECEIVER_EMAIL,
-      subject: `New message from ${Name}`,
-      text: `
-Name: ${Name}
-Email: ${Email}
-Message: ${Message}
-      `,
+      to: process.env.RECEIVER_EMAIL || process.env.EMAIL_USER,
+      replyTo: Email || undefined,
+      subject: `New message from ${Name.replace(/[\r\n]/g, " ")}`,
+      text: `Name: ${Name}\nEmail: ${Email || "-"}\nMessage: ${Message}`,
       html: `
         <h3>New Contact Form Submission</h3>
-        <p><b>Name:</b> ${Name}</p>
-        <p><b>Email:</b> ${Email}</p>
-        <p><b>Message:</b><br/>${Message}</p>
+        <p><b>Name:</b> ${escapeHtml(Name)}</p>
+        <p><b>Email:</b> ${escapeHtml(Email || "-")}</p>
+        <p><b>Message:</b><br/>${escapeHtml(Message).replace(/\n/g, "<br/>")}</p>
       `,
     });
 
@@ -36,4 +46,3 @@ Message: ${Message}
     return NextResponse.json({ success: false, message: "Email failed to send" }, { status: 500 });
   }
 }
-

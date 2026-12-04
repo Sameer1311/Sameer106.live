@@ -115,7 +115,7 @@ export default function Theme_comp() {
     <section className="flex flex-col items-center w-screen">
       <div className="flex flex-col items-center w-full md:w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 px-4 py-6 mt-10">
         <div className="design_2 flex border-b border-gray-300 dark:border-neutral-800 items-center justify-center w-screen">
-          <div className="w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
+          <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
         </div>
 
         {/* Navigation Top Controls */}
@@ -156,7 +156,7 @@ export default function Theme_comp() {
         </motion.div>
 
         <div className="design_2 flex items-center justify-center w-screen border-b border-gray-300 dark:border-neutral-800 border-t">
-          <div className="w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
+          <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 py-5"></div>
         </div>
 
         <motion.h1

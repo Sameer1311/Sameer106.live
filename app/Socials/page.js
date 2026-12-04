@@ -27,7 +27,7 @@ import Link from "next/link";
 
 const Socials = () => {
   const Links = [
-    { icon: <Code2 />, desc: "Full stack Developer", href: null },
+    { icon: <Code2 />, desc: "SDE1 @ Famous Drive · Full Stack (MERN)", href: null },
     { icon: <User />, desc: "Sameer Negi", href: null },
     { icon: <MapPin />, desc: "Dehradun City, India", href: null },
     { icon: <Phone />, desc: "+91 9058420228", href: "tel:+919058420228" },
@@ -85,7 +85,7 @@ const Socials = () => {
           
 
       <div className="design_2 border-t-[1px] border-gray-300 dark:border-neutral-800  flex items-center justify-center w-screen ">
-        <div className="w-[768px] border-l-[1px] border-r-[1px] border-gray-300 dark:border-neutral-800   py-5"></div>
+        <div className="w-full md:w-[768px] border-l-[1px] border-r-[1px] border-gray-300 dark:border-neutral-800   py-5"></div>
       </div>
 
         <div className="w-full flex flex-col border-t-[1px] border-gray-300 dark:border-neutral-800">
@@ -94,7 +94,7 @@ const Socials = () => {
         <div className="md:w-[768px] w-screen flex flex-col md:flex-row items-center justify-center">
           {/* LinkedIn */}
           <Link
-            href="https://www.linkedin.com/in/sameer1311"
+            href="https://www.linkedin.com/in/sameer-negi-dev"
             target="_blank"
             className="md:w-[384px] w-full p-5 border-l-[1px] border-r-[1px] dark:border-neutral-800 border-gray-300 flex items-center justify-between hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all"
           >
@@ -106,7 +106,7 @@ const Socials = () => {
               <span className="flex flex-col justify-center">
                 <b>LinkedIn</b>
                 <p className="font-mono text-black dark:text-gray-500">
-                  Sameer1311
+                  sameer-negi-dev
                 </p>
               </span>
             </div>
@@ -145,7 +145,7 @@ const Socials = () => {
         <div className="flex md:w-[768px] w-screen flex-col md:flex-row items-center justify-center">
           {/* LeetCode */}
           <Link
-            href="https://leetcode.com/CodeSameer"
+            href="https://leetcode.com/u/CodeSameer"
             target="_blank"
             className="md:w-[384px] w-full p-5 border-l-[1px] border-r-[1px] dark:border-neutral-800 border-gray-300 flex items-center justify-between hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all"
           >
@@ -168,7 +168,7 @@ const Socials = () => {
 
           {/* WhatsApp */}
           <Link
-            href="https://wa.me/9058420228"
+            href="https://wa.me/919058420228"
             target="_blank"
             className="md:w-[384px] w-full p-5 border-l-[1px] border-r-[1px] md:border-t-[0px] border-t-[1px] border-gray-300 dark:border-neutral-800 flex items-center justify-between hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all"
           >
@@ -207,7 +207,7 @@ const Socials = () => {
               <span className="flex flex-col justify-center">
                 <b>Resume</b>
                 <p className="font-mono text-black dark:text-gray-500">
-                  Resume...
+                  Download PDF
                 </p>
               </span>
             </div>

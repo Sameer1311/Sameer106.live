@@ -70,7 +70,7 @@ const Footer = () => {
 
       {/* Bottom Project Icons */}
       <div className="border-t border-gray-300 dark:border-neutral-800 flex items-center justify-center w-screen">
-        <div className="w-[768px] border-x border-gray-300 dark:border-neutral-800 flex items-center justify-evenly">
+        <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 flex items-center justify-evenly">
           <div className="w-full design_2 border-r border-gray-300 dark:border-neutral-800"></div>
 
           <div className="w-full border-x flex items-center justify-center space-x-5 border-gray-300 py-2 px-3 dark:border-neutral-800 overflow-x-auto">

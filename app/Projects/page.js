@@ -13,6 +13,21 @@ const Project = () => {
 
   const Project_ = [
     {
+      name: "BookMyCarNYC",
+      link: "https://www.bookmycarnyc.com",
+      date: "08.2026 – ∞",
+      icon: "/bookmycar.png",
+      tech_stack: ["React", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+      short_desc:
+        "Live private chauffeur and ride-booking platform for New York City, built at Famous Drive.",
+      long_desc: [
+        "🚗 Designed and built end to end as the sole developer: frontend, backend, database and deployment.",
+        "💵 Fixed-fare booking flow for airport transfers and city rides.",
+        "🛠 Backed by internal tools I also built: a CRM and a task management system.",
+        "🌐 Live in production at bookmycarnyc.com.",
+      ],
+    },
+    {
       name: "DevsToolHub",
       link: "https://devstoolhub.netlify.app/",
       date: "05.2025 – ∞",
@@ -100,7 +115,7 @@ const Project = () => {
   ];
 
   return (
-    <div className="w-screen flex items-center justify-center flex-col">
+    <section id="projects" className="w-screen flex items-center justify-center flex-col">
       {/* Header */}
       <span className="w-full md:w-[768px] mx-4 font-bold text-3xl border-l border-r border-gray-300 dark:border-neutral-800">
         <p className="mx-4 py-2">Projects</p>
@@ -108,7 +123,7 @@ const Project = () => {
 
       {/* Projects */}
       <div className="border-t border-b border-gray-300 dark:border-neutral-800 flex justify-center w-screen">
-        <div className="w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 flex flex-col">
+        <div className="w-full md:w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 flex flex-col">
           {Project_.map((m, k) => (
             <div
               key={k}
@@ -146,10 +161,10 @@ const Project = () => {
                   className="flex items-center gap-2 pr-4 "
                   onClick={() => toggleOpen(k)}
                 >
-                  <Link href={m.link} target="_blank">
+                  <Link href={m.link} target="_blank" aria-label={`Open ${m.name}`}>
                     <Button variant="ghost" size="icon"
                      onClick={(e) => e.stopPropagation()}>
-                      <LinkIcon className="w-4 h-4 text-gray-300" />
+                      <LinkIcon className="w-4 h-4 text-gray-500 dark:text-gray-300" />
                     </Button>
                   </Link>
                   <Button
@@ -202,7 +217,7 @@ const Project = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { LockKeyholeIcon, Mail, User2 } from "lucide-react";
+import { Mail, User2 } from "lucide-react";
 import { useState } from "react";
 import DoneComponent from "../component/Done_email";
 
@@ -8,31 +8,32 @@ const ContactForm = () => {
   const [Name, setName] = useState("");
   const [Email, setEmail] = useState("");
   const [Message, setMessage] = useState("");
-  const [To, setTo] = useState("negisameer72@gmail.com");
   const [Done, setDone] = useState(false);
+  const [Sending, setSending] = useState(false);
+  const [Error, setError] = useState("");
 
   const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setError("");
     try {
-      e.preventDefault();
       const res = await fetch("/api/Send_Message", {
         method: "POST",
         headers: {
           "Content-type": "application/json",
         },
-        body: JSON.stringify({ Name, Email, Message, To }),
+        body: JSON.stringify({ Name, Email, Message }),
       });
-      await res.json();
-      if (res.ok) {
-        setName("");
-        setEmail("");
-        setMessage("");
-        setDone(true);
-        setTimeout(() => setDone(false), 10000);
-      } else {
-        alert("Failed to send message to user");
-      }
-    } catch (error) {
-      console.log("error occurred ", error);
+      if (!res.ok) throw new Error();
+      setName("");
+      setEmail("");
+      setMessage("");
+      setDone(true);
+      setTimeout(() => setDone(false), 10000);
+    } catch {
+      setError("Couldn't send your message. Please email negisameer72@gmail.com directly.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -40,11 +41,11 @@ const ContactForm = () => {
     "p-3 bg-transparent text-black dark:text-gray-500  text-black outline-none w-full rounded-md border border-gray-300 dark:border-neutral-700 focus:border-blue-500 dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/50 transition-all duration-200";
 
   return (
-    <div className="w-screen flex flex-col items-center justify-center">
+    <section id="contact" className="w-screen flex flex-col items-center justify-center">
       {/* Header */}
       <div className="w-screen flex items-center justify-center border-b border-gray-300 dark:border-neutral-800">
-        <div className="w-[768px] py-2 border-l border-r border-gray-300 dark:border-neutral-800">
-          <span className="mx-4 font-bold text-3xl my-2">Contact-me</span>
+        <div className="w-full md:w-[768px] py-2 border-l border-r border-gray-300 dark:border-neutral-800">
+          <span className="mx-4 font-bold text-3xl my-2">Contact me</span>
         </div>
       </div>
 
@@ -80,36 +81,27 @@ const ContactForm = () => {
             <Mail width={40} className="text-gray-400" />
           </span>
 
-          {/* Hidden To */}
-          <span className="hidden items-center border rounded-md border-gray-300 dark:border-neutral-700">
-            <input
-              type="email"
-              value={To}
-              onChange={(e) => setTo(e.target.value)}
-              placeholder="Developer"
-              suppressHydrationWarning
-              className="flex-1 p-3 text-red-400 outline-none"
-              disabled
-            />
-            <LockKeyholeIcon width={40} />
-          </span>
-
           {/* Message */}
           <textarea
             value={Message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Your Message"
+            aria-label="Your message"
+            maxLength={5000}
             rows={4}
             className={inputClasses}
             required
           />
 
+          {Error && <p role="alert" className="text-sm text-red-500">{Error}</p>}
+
           {/* Button */}
           <Button
             type="submit"
+            disabled={Sending}
             className="font-bold w-full border border-gray-300 dark:border-neutral-700 hover:bg-blue-500 hover:text-white transition-colors duration-200"
           >
-            Send
+            {Sending ? "Sending..." : "Send message"}
           </Button>
         </form>
         {Done && <DoneComponent />}
@@ -117,9 +109,9 @@ const ContactForm = () => {
 
       {/* Footer bar */}
       <div className="design_2 border-t border-b border-gray-300 dark:border-neutral-800 flex items-center justify-center w-screen">
-        <div className="w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 py-5"></div>
+        <div className="w-full md:w-[768px] border-l border-r border-gray-300 dark:border-neutral-800 py-5"></div>
       </div>
-    </div>
+    </section>
   );
 };
 
