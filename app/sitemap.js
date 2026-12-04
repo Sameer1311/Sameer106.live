@@ -7,6 +7,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/work/bookmycarnyc`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/hire`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/Comp_page`, changeFrequency: "yearly", priority: 0.3 },
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.date, priority: 0.6 })),
   ];
 }
