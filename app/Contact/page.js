@@ -10,28 +10,32 @@ const ContactForm = () => {
   const [Message, setMessage] = useState("");
   const [Done, setDone] = useState(false);
   const [Sending, setSending] = useState(false);
-  const [Error, setError] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    setError("");
+    setErrorMsg("");
     try {
       const res = await fetch("/api/Send_Message", {
         method: "POST",
         headers: {
           "Content-type": "application/json",
         },
-        body: JSON.stringify({ Name, Email, Message }),
+        body: JSON.stringify({ Name, Email, Message, website: e.target.website.value }),
       });
-      if (!res.ok) throw new Error();
+      if (res.status === 429) {
+        setErrorMsg("You've sent several messages already. Please try again in a few minutes.");
+        return;
+      }
+      if (!res.ok) throw new Error("Send failed");
       setName("");
       setEmail("");
       setMessage("");
       setDone(true);
       setTimeout(() => setDone(false), 10000);
     } catch {
-      setError("Couldn't send your message. Please email negisameer72@gmail.com directly.");
+      setErrorMsg("Couldn't send your message. Please email negisameer72@gmail.com directly.");
     } finally {
       setSending(false);
     }
@@ -81,6 +85,9 @@ const ContactForm = () => {
             <Mail width={40} className="text-gray-400" />
           </span>
 
+          {/* Honeypot: hidden from people and screen readers; bots fill it in */}
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+
           {/* Message */}
           <textarea
             value={Message}
@@ -93,7 +100,7 @@ const ContactForm = () => {
             required
           />
 
-          {Error && <p role="alert" className="text-sm text-red-500">{Error}</p>}
+          {errorMsg && <p role="alert" className="text-sm text-red-500">{errorMsg}</p>}
 
           {/* Button */}
           <Button

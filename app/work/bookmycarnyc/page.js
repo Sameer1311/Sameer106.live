@@ -36,7 +36,7 @@ export default function Page() {
       />
       <p className="text-xs text-gray-500">
         Numbers are counted from the project repository in December 2026.{" "}
-        <Link href="https://www.bookmycarnyc.com" target="_blank" className="underline">See it live →</Link>
+        <Link href="https://www.bookmycarnyc.com" target="_blank">See it live →</Link>
       </p>
 
       <h2>The problem</h2>
@@ -72,7 +72,7 @@ export default function Page() {
         screenshots every old page and its new version at three screen widths and fails if anything moves. It caught
         problems I would never have seen by eye, such as Tailwind&apos;s default line height pushing headings down by a few
         pixels per element. I wrote up the full process in{" "}
-        <Link href="/blog/pixel-perfect-nextjs-migration" className="underline">a blog post</Link>.
+        <Link href="/blog/pixel-perfect-nextjs-migration">a blog post</Link>.
       </p>
       <h3>2. Migrating content safely</h3>
       <p>

@@ -4,6 +4,7 @@ import { metadata, personJsonLd } from "./metadata";
 import { ThemeProvider } from "@/components/themeprovider";
 import Header from "./header/page";
 import Footer from "./Footer/page";
+import CommandMenu from "@/components/CommandMenu";
 import Script from "next/script";
 
 const geistSans = Geist({
@@ -63,6 +64,7 @@ export default function RootLayout({ children }) {
           <Header />
           {children}
           <Footer />
+          <CommandMenu />
         </ThemeProvider>
       </body>
     </html>

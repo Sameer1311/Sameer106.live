@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { MenuSquareIcon } from "lucide-react";
+import { MenuSquareIcon, Search } from "lucide-react";
+import { openCommandMenu } from "@/components/CommandMenu";
 import { ModeToggle } from "../component/mode";
 
 const links = [
@@ -32,6 +33,19 @@ const NavLinks = ({ onLinkClick }) => (
   </nav>
 );
 
+const SearchButton = ({ wide }) => (
+  <Button
+    variant="ghost"
+    size={wide ? "sm" : "icon"}
+    onClick={openCommandMenu}
+    aria-label="Search (Ctrl K)"
+    className="border border-gray-300 dark:border-neutral-700 rounded-full gap-2 text-gray-500"
+  >
+    <Search className="w-4 h-4" />
+    {wide && <kbd className="font-mono text-xs">Ctrl K</kbd>}
+  </Button>
+);
+
 const GithubButton = () => (
   <Button asChild size="icon" className="border-[1px] rounded-full border-gray-300 dark:border-neutral-800">
     <Link href="https://github.com/Sameer1311" target="_blank" aria-label="GitHub profile">
@@ -52,6 +66,7 @@ const Header = () => {
         </Link>
         <div className="flex items-center space-x-6">
           <NavLinks />
+          <SearchButton wide />
           <GithubButton />
           <ModeToggle />
         </div>
@@ -63,6 +78,7 @@ const Header = () => {
           <div className="text-2xl font-pixelify text-black dark:text-zinc-100 font-bold">SM</div>
         </Link>
         <div className="flex items-center justify-center space-x-4">
+          <SearchButton />
           <GithubButton />
           <ModeToggle />
           <Button onClick={() => setMenuOpen((p) => !p)} aria-label="Toggle menu" aria-expanded={menuOpen}>

@@ -4,9 +4,36 @@ import { NextResponse } from "next/server";
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+// ponytail: in-memory limit is per server instance, so it's best-effort on serverless.
+// Move to a shared store (e.g. Upstash Redis) if spam gets past it.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map();
+
+function rateLimited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear(); // keep memory bounded
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function POST(req) {
   try {
-    const { Name, Email, Message } = await req.json();
+    const { Name, Email, Message, website } = await req.json();
+
+    // Honeypot: real visitors never see the "website" field, bots fill it in.
+    // Pretend it worked so the bot doesn't retry.
+    if (website) return NextResponse.json({ success: true });
+
+    const ip =
+      req.headers.get("x-nf-client-connection-ip") ||
+      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+      "unknown";
+    if (rateLimited(ip)) {
+      return NextResponse.json({ success: false, message: "Too many messages" }, { status: 429 });
+    }
 
     // Public endpoint: validate everything the client sends.
     if (

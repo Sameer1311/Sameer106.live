@@ -100,7 +100,7 @@ const Hero = () => {
       <div className="flex items-center justify-center w-screen design_2">
         <div className="w-full md:w-[768px] border-x border-gray-300 dark:border-neutral-800 px-4 py-4 flex flex-wrap items-center gap-3">
           <Link
-            href="/#contact"
+            href="/hire"
             className="inline-flex items-center gap-2 rounded-md bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
           >
             <Mail className="w-4 h-4" aria-hidden />

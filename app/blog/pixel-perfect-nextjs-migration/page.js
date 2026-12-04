@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <Article eyebrow={`Blog · ${post.date}`} title={post.title} intro={post.description}>
       <p>
-        At <Link href="/work/bookmycarnyc" className="underline">Famous Drive</Link> I moved a chauffeur company&apos;s
+        At <Link href="/work/bookmycarnyc">Famous Drive</Link> I moved a chauffeur company&apos;s
         website from 118 hand-maintained HTML files to Next.js, React and Tailwind CSS. The one rule from the client:
         <b> the new site must look exactly like the old one</b>. Here is how I made &quot;exactly&quot; something a script
         checks instead of something I hope for.
