@@ -2,12 +2,14 @@
 import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import Link from "next/link";
+import Image from "next/image";
 
 // Source of truth: resume (newest first).
 const Experience_ = [
     {
         title: "Software Development Engineer I (SDE1)",
         company: "Famous Drive",
+        logo: "/logos/famous-drive.png",
         duration: "Aug 2026 – Present",
         current: true,
         stack: ["Next.js", "React", "TypeScript", "Node.js", "Supabase", "MongoDB", "Stripe"],
@@ -22,6 +24,7 @@ const Experience_ = [
     {
         title: "Full Stack Engineer",
         company: "Quantum University",
+        logo: "/logos/quantum-university.svg",
         duration: "May 2026 – Aug 2026",
         stack: ["MERN", "WebSockets", "Socket.IO"],
         description: [
@@ -74,6 +77,16 @@ const Experience = () => {
                                         aria-expanded={open}
                                         className="w-full text-left flex items-start justify-between gap-4"
                                     >
+                                        <span className="flex items-start gap-3">
+                                        <span className="relative shrink-0 w-11 h-11 rounded-md bg-neutral-900 border border-gray-300 dark:border-neutral-700 flex items-center justify-center overflow-hidden">
+                                            {exp.logo ? (
+                                                <Image src={exp.logo} alt={`${exp.company} logo`} fill sizes="44px" className="object-contain p-1.5" />
+                                            ) : (
+                                                <span aria-hidden className="font-mono font-bold text-sm text-white">
+                                                    {exp.company.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+                                                </span>
+                                            )}
+                                        </span>
                                         <span>
                                             <span className="flex flex-wrap items-center gap-2">
                                                 <h3 className="text-xl font-semibold">{exp.title}</h3>
@@ -86,6 +99,7 @@ const Experience = () => {
                                             <span className="block text-sm opacity-80 font-mono mt-1">
                                                 {exp.company} | {exp.duration}
                                             </span>
+                                        </span>
                                         </span>
                                         <FaChevronDown
                                             aria-hidden

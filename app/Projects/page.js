@@ -29,6 +29,22 @@ const Project = () => {
       ],
     },
     {
+      name: "Beyond Summits",
+      tag: "Freelance",
+      link: "https://beyondsummits.vercel.app/",
+      date: "12.2026 – ∞",
+      icon: "/beyondsummits.svg",
+      tech_stack: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity CMS", "GSAP", "Vercel"],
+      short_desc:
+        "Freelance client project: website for Beyond Summits, a trekking company in Uttarakhand.",
+      long_desc: [
+        "🏔 Scroll-driven \"ascent\" design with GSAP ScrollTrigger: an altitude meter, a trail line drawn through each day's itinerary, and ridge parallax.",
+        "🗂 Content managed in Sanity CMS so the client edits treks, photos and itineraries without touching code.",
+        "🌦 Trek pages with live mountain weather, a tickable packing list, a trek comparison page and a photo gallery.",
+        "📱 Mobile-first and fast, with reduced-motion fallbacks and per-trek link previews for WhatsApp.",
+      ],
+    },
+    {
       name: "DevsToolHub",
       link: "https://devstoolhub.netlify.app/",
       date: "05.2025 – ∞",
@@ -148,8 +164,13 @@ const Project = () => {
 
                   {/* Text */}
                   <div className="flex flex-col px-4 py-3 leading-snug">
-                    <span className="font-bold font-mono text-l ">
+                    <span className="font-bold font-mono text-l flex items-center gap-2">
                       {m.name}
+                      {m.tag && (
+                        <span className="text-xs font-normal px-2 py-0.5 rounded-full border border-green-500 text-green-600 dark:text-green-400">
+                          {m.tag}
+                        </span>
+                      )}
                     </span>
                     <span className="text-m font-mono text-gray-500 dark:text-gray-400">
                       {m.date}
