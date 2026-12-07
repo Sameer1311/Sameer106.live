@@ -112,7 +112,7 @@ const Project = () => {
       name: "negisameer.live",
       link: "https://negisameer.live/",
       date: "02.2025 – ∞",
-      icon: "/Sameer_ai.png",
+      iconText: "SM",
       tech_stack: [
         "Next.js",
         "JavaScript",
@@ -152,13 +152,17 @@ const Project = () => {
                 <div className="flex items-center w-full">
                   {/* Icon */}
                   <div className="w-[60px] h-full flex items-center justify-center border-r-[1px] border-dotted border-gray-300 dark:border-neutral-800">
-  <div className="relative w-10 h-10">
-    <Image
-      alt={`${m.name} icon`}
-      src={m.icon}
-      fill
-      className="rounded-md object-contain"
-    />
+  <div className="relative w-10 h-10 flex items-center justify-center">
+    {m.iconText ? (
+      <span className="text-2xl font-pixelify font-bold text-black dark:text-zinc-100">{m.iconText}</span>
+    ) : (
+      <Image
+        alt={`${m.name} icon`}
+        src={m.icon}
+        fill
+        className="rounded-md object-contain"
+      />
+    )}
   </div>
 </div>
 
